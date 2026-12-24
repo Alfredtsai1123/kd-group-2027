@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>高鼎集團 公司簡介 2027</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="高鼎集團 公司簡介 2027">
+<meta property="og:description" content="左右滑動翻頁，手機橫拿更清楚">
+<meta property="og:image" content="https://alfredtsai1123.github.io/kd-group-2027/v17/share.jpg">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="高鼎簡介"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f1f3f5"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png">
+<style>
+html, body { height: 100%; margin: 0; background: #f1f3f5; color: #1f252b; font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+body { display: grid; place-content: center; justify-items: center; gap: 24px; padding: 24px; box-sizing: border-box; text-align: center; }
+svg { width: 64px; } p { margin: 0; font-size: 18px; line-height: 1.7; } #bar { width: 200px; height: 4px; background: #d0d6db; } #bar i { display: block; height: 100%; width: 0; background: #ef8300; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 510 523" fill="#ef8300" role="img" aria-label="KD Group"><path d="M124 0h125v125H124zM262 0h125v125H262zM0 138h125v125H0zM385 138h125v125H385zM0 275h249v125H0zM124 387h125v136H124zM262 275h248v125H262zM262 387h125v136H262z"/></svg>
+<div id="bar"><i></i></div>
+<p id="msg">載入中　Loading</p>
+<script>
+(async function () {
+  const say = (h) => { document.getElementById('bar').style.display = 'none'; document.getElementById('msg').innerHTML = h; };
+  const k = (location.hash.match(/([0-9a-f]{32})$/i) || [])[1];
+  if (!k) return say('網址不完整，請向寄件人索取完整網址。<br>This link is incomplete. Please ask the sender for the full link.');
+  if (!window.crypto || !crypto.subtle) return say('請改用較新的瀏覽器開啟。<br>Please open this page in a newer browser.');
+  let buf;
+  try {
+    const U = 'deck.bin?v=8cd35a25f2', store = await (window.caches ? caches.open('kd17-deck') : Promise.reject()).catch(() => null), old = store && await store.match(U).catch(() => null), r = old || await fetch(U); if (!r.ok) throw 0;
+    const total = 7114618, bar = document.querySelector('#bar i'); buf = new Uint8Array(total); let n = 0;
+    if (r.body && r.body.getReader) { const rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; buf.set(value, n); n += value.length; bar.style.width = Math.round(n / total * 100) + '%'; } } else { buf = new Uint8Array(await r.arrayBuffer()); n = buf.length; }
+    if (n !== total) throw 0;
+    if (store && !old) { try { for (const q of await store.keys()) await store.delete(q); await store.put(U, new Response(buf, { headers: { 'content-type': 'application/octet-stream' } })); } catch (e) {} }
+  } catch (e) { return say('下載沒有完成，請檢查網路後重新整理。<br>The download did not finish. Check your connection and reload.'); }
+  let p;
+  try { const key = await crypto.subtle.importKey('raw', Uint8Array.from(k.match(/../g), (h) => parseInt(h, 16)), 'AES-GCM', false, ['decrypt']); p = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.subarray(0, 12) }, key, buf.subarray(12)); }
+  catch (e) { return say('網址不正確，請向寄件人索取完整網址。<br>This link is not valid. Please ask the sender for the full link.'); }
+  const l = new DataView(p).getUint32(0, true), o = JSON.parse(new TextDecoder().decode(new Uint8Array(p, 4, l))), url = o.list.map(([t, a, n]) => URL.createObjectURL(new Blob([new Uint8Array(p, 4 + l + a, n)], { type: t })));
+  const html = o.html.replace(/@@KD(\d+)@@/g, (m, i) => url[i]); window.KD_K = k;
+  if (navigator.serviceWorker) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  document.open(); document.write(html); document.close();
+})();
+</script>
+<noscript>請開啟 JavaScript。Please turn on JavaScript.</noscript>
+</body>
+</html>
